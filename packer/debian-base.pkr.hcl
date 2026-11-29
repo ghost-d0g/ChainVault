@@ -73,7 +73,7 @@ source "qemu" "debian_base" {
     vm_name = "debian13-base.qcow2"
 
     http_directory = "http"
-    boot_wait = "5s"
+    boot_wait = "15s"
     boot_command = [
       "<wait><wait><wait><esc><wait><wait><wait>",
       "/install.amd/vmlinuz initrd=/install.amd/initrd.gz ",
