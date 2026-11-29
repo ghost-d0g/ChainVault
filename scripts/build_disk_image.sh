@@ -1,16 +1,16 @@
 #!/usr/bin/env bash
 
-set -euo pipefall
+set -euo pipefail
 
 OUT=${1:-old-backup-disk.img}
 SHARED_PASSWORD=${SHARED_PASSWORD:?set SHARED_PASSWORD (value from the common config)}
 MARKER=${MARKER:-CHAINVAULT-DISK-MARKER-7f3a9c}
 DELETED=backups/db_dump_2023.sql
 
-command -v mke2fs >/dev/null && command -v debugs >/dev/null || { echo "install e2fsprogs"; exit 2; }
+command -v mke2fs >/dev/null && command -v debugfs >/dev/null || { echo "install e2fsprogs"; exit 2; }
 
 stage=$(mktemp -d)
-trap 'rm -r --"$stage"' EXIT
+trap 'rm -r -- "$stage"' EXIT
 mkdir -p "$stage/backups" "$stage/logs"
 
 # fake backup files
