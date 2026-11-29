@@ -4,3 +4,4 @@ packer_cache/
 *.iso
 *.log
 *.img
+*.key
