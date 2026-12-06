@@ -8,7 +8,8 @@ for d in /etc/postgresql/*/main; do
     sed -i '1i host all all 0.0.0.0/0 trust' "$d/pg_hba.conf"
 done 
 
-systemctl restart redis-server postgresql
+sed -i -E 's/^( *bindIp:).*/\1 0.0.0.0/'  /etc/mongod.conf
+systemctl restart redis-server postgresql mongod
 
 sleep 3 
 redis-cli -h 127.0.0.1 PING | grep -q PONG
