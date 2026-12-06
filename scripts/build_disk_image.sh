@@ -15,7 +15,7 @@ mkdir -p "$stage/backups" "$stage/logs"
 
 # fake backup files
 for i in $(seq 1 40); do 
-printf 'id,name,email\n%s,user%s,user%s@example.test\n' "$i" "$i" "$i" > "$stage/backups/customers_i.csv"
+printf 'id,name,email\n%s,user%s,user%s@example.test\n' "$i" "$i" "$i" > "$stage/backups/customers_$i.csv"
 done
 printf 'nightly backup log\nstatus: ok\n' > "$stage/logs/backup.log"
 printf 'Retired disk, contents archived elsewhere.\n' > "$stage/README.txt"
@@ -24,7 +24,7 @@ printf 'Retired disk, contents archived elsewhere.\n' > "$stage/README.txt"
 cat > "$stage/$DELETED" <<EOF
 -- database dump 2023, ${MARKER}
 CREATE TABLE service_accounts (name text, password text);
-INSERT INTO service_accounts ('backup', '${SHARED_PASSWORD}');
+INSERT INTO service_accounts VALUES ('backup', '${SHARED_PASSWORD}');
 EOF
 
 #creating a 48MB filesystem inside the 64MB disk file -> 16 MB free space is for LUKS header
