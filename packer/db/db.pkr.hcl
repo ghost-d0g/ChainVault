@@ -83,6 +83,7 @@ build {
       "bash /tmp/provision/install_databases.sh",
       "bash /tmp/provision/seed_data.sh",
       "bash /tmp/provision/weaken_databases.sh",
+      "bash /tmp/provision/provision-backup.sh",
       "dpkg-query -W > /tmp/packages.txt",
       "rm -rf /tmp/provision",
     ]
