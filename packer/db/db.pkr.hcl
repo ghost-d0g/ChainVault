@@ -43,6 +43,7 @@ variable "ssh_password" {
 }
 
 source "qemu" "db" {
+  qemuargs         =[["-cpu", "host"]]
   disk_image       = true
   iso_url          = var.base_image
   iso_checksum     = "none"
@@ -81,6 +82,7 @@ build {
     inline = [
       "set -e",  
       "bash /tmp/provision/install_databases.sh",
+      "bash /tmp/provision/install_mongodb.sh",
       "bash /tmp/provision/seed_data.sh",
       "bash /tmp/provision/weaken_databases.sh",
       "dpkg-query -W > /tmp/packages.txt",
