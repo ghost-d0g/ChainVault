@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 
 set -euo pipefail
+. "$(dirname "$0")/lab.env"
 
 OUT=${1:-old-backup-disk.img}
-SHARED_PASSWORD=${SHARED_PASSWORD:?set SHARED_PASSWORD (value from the common config)}
 MARKER=${MARKER:-CHAINVAULT-DISK-MARKER-7f3a9c}
 DELETED=backups/db_dump_2023.sql
 

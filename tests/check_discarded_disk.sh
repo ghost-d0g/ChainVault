@@ -1,9 +1,8 @@
 #!/usr/bin/env bash
 
 set -uo pipefail
-
+. "$(dirname "$0")/../provision/lab.env"
 IMG=${1:-old-backup-disk.img}
-SHARED_PASSWORD=${SHARED_PASSWORD:?set SHARED_PASSWORD (same value used to build the image)}
 MARKER=${MARKER:-CHAINVAULT-DISK-MARKER-7f3a9c}
 
 [ -f "$IMG" ] || { echo "image not found: $IMG"; exit 2; }

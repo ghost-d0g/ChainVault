@@ -86,6 +86,7 @@ build {
       "bash /tmp/provision/seed_data.sh",
       "bash /tmp/provision/weaken_databases.sh",
       "bash /tmp/provision/provision-backup.sh",
+      "bash /tmp/provision/build_disk_image.sh /srv/backups/retired/old-backup-disk.img
       "dpkg-query -W > /tmp/packages.txt",
       "rm -rf /tmp/provision",
     ]
