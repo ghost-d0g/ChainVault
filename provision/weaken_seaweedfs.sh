@@ -47,7 +47,7 @@ EOF
 systemctl daemon-reload
 systemctl enable seaweedfs
 systemctl restart seaweedfs
-sleep 5
+for i in $(seq 30); do (exec 3<>/dev/tcp/127.0.0.1/8333) 2>/dev/null && exec 3>&- && break; sleep 1; done
 
 export AWS_ACCESS_KEY_ID=setup-admin AWS_SECRET_ACCESS_KEY="$ADMIN_KEY"
 aws --endpoint-url http://127.0.0.1:8333 s3 mb s3://scratch
