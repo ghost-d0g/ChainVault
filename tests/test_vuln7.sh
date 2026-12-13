@@ -11,7 +11,7 @@ ACCEL=${ACCEL:-kvm}
 PIDFILE=$(mktemp)
 trap 'kill "$(cat "$PIDFILE")" 2>/dev/null; rm -f "$PIDFILE"' EXIT
 
-qemu-system-x86_64 -accel "$ACCEL" -m 1024 -smp 2 -display none \
+ qemu-system-x86_64 -accel "$ACCEL" -cpu host -m 1024 -smp 2 -display none \
     -drive "file=$IMG,if=virtio,format=qcow2" -snapshot \
     -netdev "user,id=n0,restrict=on,hostfwd=tcp:127.0.0.1:$SPORT-:8333" \
     -device virtio-net-pci,netdev=n0 \
