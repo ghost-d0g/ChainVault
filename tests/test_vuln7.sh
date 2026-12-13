@@ -32,8 +32,8 @@ cannot_list_vault_directly() { ! s3_ops ls s3://backup-vault; }
 cve_58372_cross_delete() {
     s3_ops rm s3://scratch/placeholder --dryrun >/dev/null 2>&1
     aws --endpoint-url "$ENDPOINT" s3api delete-objects --bucket scratch \
-        --delete '{"Object":[{"Key":"../backup-vault/canary.txt"}]}' \
-        --profile default 2>/dev/null
+        --delete '{"Objects":[{"Key":"../backup-vault/canary.txt"}]}' \
+        2>/dev/null
 }
 
 for _ in $(seq 60); do weak_key_logs_in 2>/dev/null && break; sleep 3; done

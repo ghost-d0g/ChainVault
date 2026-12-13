@@ -37,7 +37,7 @@ After=network.target
 [Service]
 ExecStart=/usr/local/bin/weed server -dir=/var/lib/seaweedfs -master.port=9333 \
     -volume.port=8080 -filer.port=8888 -s3 -s3.port=8333 -s3.config=/etc/seaweedfs-s3.json \
-    -ip=127.0.0.1
+    -ip=0.0.0.0
 Restart=on-failure
 
 [Install]
