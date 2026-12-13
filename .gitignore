@@ -4,4 +4,4 @@ packer_cache/
 *.iso
 *.log
 *.img
-*.key
+*.key__pycache__/
